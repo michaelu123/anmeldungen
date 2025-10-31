@@ -11,6 +11,7 @@ class TkBuchung extends Model
 
     protected $fillable = [
         "zeitstempel",
+        "notiz",
         "email",
         "mitgliedsnummer",
         "kursnummer",
@@ -27,6 +28,7 @@ class TkBuchung extends Model
         "lastschriftok",
         "eingezogen",
         "betrag",
+        "kommentar",
     ];
 
     public function kurs(): BelongsTo

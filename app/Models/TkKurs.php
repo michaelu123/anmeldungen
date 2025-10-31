@@ -10,12 +10,14 @@ class TkKurs extends Model
     protected $table = "tk_kurse";
     protected $fillable = [
         'nummer',
+        'notiz',
         'titel',
         "datum",
         'kursplätze',
         'restplätze',
         'leiter',
         'leiter2',
+        "kommentar",
     ];
 
     public function getRouteKeyName(): string

@@ -13,6 +13,7 @@ return new class extends Migration {
         Schema::create('tk_kurse', function (Blueprint $table) {
             $table->id();
             $table->string('nummer')->unique();
+            $table->text('notiz');
             $table->text('titel');
             $table->date("datum");
             $table->unsignedTinyInteger('kursplätze');
@@ -25,6 +26,7 @@ return new class extends Migration {
         Schema::create('tk_buchungen', function (Blueprint $table) {
             $table->id();
             $table->timestamp("zeitstempel");
+            $table->text('notiz');
             $table->string("email");
             $table->unsignedInteger("mitgliedsnummer")->nullable();
             $table->string("kursnummer")->index(); // TODO refer kurse.nummer

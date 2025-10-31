@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Account\ProfileController;
 use App\Http\Controllers\Account\SecurityController;
+use App\Http\Controllers\TkBuchungController;
+use App\Http\Controllers\TkKursController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -15,7 +17,7 @@ Route::get('/', function () {
     ]);
 });
 
-Route::middleware('auth', 'verified')->group(function () {
+Route::middleware('auth')->group(function () {
     // Dashboard
     Route::get('/dashboard', function () {
         return Inertia::render('Dashboard');
@@ -30,4 +32,7 @@ Route::middleware('auth', 'verified')->group(function () {
     Route::get('/account/security', [SecurityController::class, 'show'])->name('security.show');
 });
 
-require __DIR__.'/auth.php';
+Route::resource("tk_kurs", TkKursController::class)->parameters(["tk_kurs" => "nummer"]);
+Route::resource("tk_buchung", TkBuchungController::class);
+
+require __DIR__ . '/auth.php';
